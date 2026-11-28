@@ -119,6 +119,17 @@ class PalsonaLib {
         return await new PalsonaLib(null, { apiUrl }).apiGet("/communities") ?? [];
     }
 
+    /**
+     * Default/Generic image url for a community slug, e.g., "minawan", or empty string if it has none
+     * @returns {Promise<string>}
+     */
+    static async getDefaultPalsona(slug) {
+        const lib = new PalsonaLib(null);
+        const meta = await lib.get(`${lib.BASE_URL}/meta.json`);
+        const community = Object.values(meta?.channels ?? {}).find(channel => channel.slug === slug);
+        return community?.genericImageUrl ?? "";
+    }
+
     storeLookup(item, username, twitchId) {
         if (item === undefined) return undefined;
 
